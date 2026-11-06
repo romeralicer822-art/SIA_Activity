@@ -1,6 +1,6 @@
 # HatianLumina: Shared Expense Splitter
 
-**Developer:** Romer Alicer (BSIT-3A) · **Users:** Group owner, Member
+**Developer:** Romer Alicer (BSIT-3A) · **Users:** Group owner, Member  
 **Final pull request deadline:** Friday, December 4
 
 ---
@@ -23,7 +23,7 @@ To develop an expense splitter that shows each member's balance.
 - Key feature: each member's net balance, and a simplified list of who should pay whom, so the group settles with the fewest payments
 - Search or filter on the main list, with pagination once records pass 20
 
-**Main CRUD resources (minimum):** Groups, Expenses, Settlements
+**Main CRUD resources (minimum):** Groups, Expenses, Settlements  
 **Key feature beyond CRUD:** Each member's net balance, and a simplified list of who should pay whom, so the group settles with the fewest payments
 
 ## Who can do what
