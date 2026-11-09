@@ -1,33 +1,39 @@
-# My system: IkliLumina
+# My system: HatianLumina – Shared Expense Splitter
 
-**Developer:** Romer Alicer (BSIT 2A)
+**Developer:** Romer Alicer (BSIT-3A)
 
 ### The problem in my own words
 
-IkliLumina is the system assigned to me for our software development project. It aims to provide a digital solution to the problem identified in the project requirements. The system will help its intended users perform their tasks more easily, organize information, and manage records efficiently.
+Students who share boarding houses or travel together often have difficulty tracking their shared expenses. Sometimes, they forget who paid for groceries, rent, transportation, and other expenses. This can cause confusion and arguments when it is time to pay. My system will help users record expenses, calculate each member's balance, and identify who needs to pay whom.
 
 ### Roles
 
 | Role | What they can do |
 |---|---|
-| Administrator | Manages the system, users, and records. |
-| User | Uses the system's available features and manages permitted information. |
+| Group Owner | Create and manage groups, invite members, remove members, view group expenses, and monitor balances. |
+| Member | View groups they belong to, add expenses, edit their own expenses, and record settlements. |
 
 ### Resources (my database tables)
 
 | Resource | Fields |
 |---|---|
-| Users | id, name, email, password, role |
-| Records | id, name, description, created_at |
-| Activity Logs | id, user_id, action, created_at |
+| Users | id, full_name, email, password, role, created_at |
+| Groups | id, group_name, description, owner_id, created_at |
+| Group_Members | id, group_id, user_id, joined_at |
+| Expenses | id, group_id, payer_id, description, amount, expense_date, created_by |
+| Expense_Shares | id, expense_id, user_id, share_amount |
+| Settlements | id, group_id, from_user_id, to_user_id, amount, settlement_date, created_by |
 
 ### Key feature
 
-The system will validate information before saving or updating records. These important checks must also be performed in PHP because users can bypass React and send requests directly to the API. PHP ensures that the rules are followed and unauthorized actions are blocked.
+The system calculates how much each member has paid and how much they owe based on shared expenses. It also creates a simplified payment list showing who should pay whom using fewer transactions. This calculation must be checked in PHP because users should not be able to change their balances or payment information by modifying the React frontend.
 
 ### Rules (who can do what)
 
-- Only the administrator can manage user accounts and system settings.
-- Users can only access features allowed for their assigned roles.
-- Users must provide valid information before submitting records.
-- The PHP API must check permissions before allowing changes to database records.
+- Only the Group Owner can create groups, invite members, and remove members from their groups.
+- Members can only access groups where they are registered members.
+- Members can only add expenses to groups they belong to.
+- Members can only edit or delete expenses that they personally added.
+- Only authorized group members can record settlements.
+- Users can only view expenses, balances, and settlements belonging to their groups.
+- PHP must verify user roles, group membership, and expense ownership before allowing any changes.
