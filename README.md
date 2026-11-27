@@ -1,4 +1,4 @@
-# My system: HatianLumina – Shared Expense Splitter
+# My system: HatianLumina ΓÇô Shared Expense Splitter
 
 **Developer:** Romer Alicer (BSIT-3A)
 
