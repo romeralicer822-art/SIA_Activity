@@ -46,15 +46,11 @@ export default function App() {
     checkSession()
   }, [])
 
-  async function checkSession() {
-    try {
-      const data = await api.get('groups.php')
-      setGroups(data)
-      setUser({ full_name: 'Welcome back', role: 'member' })
-    } catch {
-      setUser(null)
-    }
-  }
+  function checkSession() {
+  setUser(null)
+}function checkSession() {
+  setUser(null)
+}
 
   async function login(e) {
     e.preventDefault()
@@ -333,9 +329,42 @@ export default function App() {
             {loading ? 'Signing in...' : 'Sign in'}
           </button>
 
-          <p className="login-note">
-            Sign in using your existing HatianLumina account.
-          </p>
+          <div className="login-note">
+  <p><strong>Sample Accounts for Testing</strong></p>
+  <p>Password for all accounts: <strong>password</strong></p>
+
+  <div style={{
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '8px',
+    marginTop: '12px'
+  }}>
+    {[
+      { name: 'Romer Alicer (Owner)', email: 'romer@example.com' },
+      { name: 'Juan Dela Cruz (Member)', email: 'juan@example.com' },
+      { name: 'Maria Santos (Member)', email: 'maria@example.com' },
+    ].map(account => (
+      <button
+        key={account.email}
+        type="button"
+        onClick={() => {
+          setEmail(account.email)
+          setPassword('password')
+        }}
+        style={{
+          padding: '10px',
+          border: '1px solid #dce3ec',
+          borderRadius: '8px',
+          background: '#f5f9ff',
+          cursor: 'pointer',
+          textAlign: 'left'
+        }}
+      >
+        {account.name} — {account.email}
+      </button>
+    ))}
+  </div>
+</div>
         </form>
       </div>
     )
