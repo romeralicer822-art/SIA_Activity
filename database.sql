@@ -133,7 +133,7 @@ CREATE TABLE `settlements` (
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT chk_settlement_amount CHECK (amount > 0),
-    CONSTRAINT chk_different_users CHECK (from_user_id <> to_user_id),
+    
 
     CONSTRAINT fk_settlements_group
         FOREIGN KEY (group_id) REFERENCES `groups`(id)
