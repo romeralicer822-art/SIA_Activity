@@ -42,16 +42,21 @@ export default function App() {
   const [settlementAmount, setSettlementAmount] = useState('')
   const [settlementDate, setSettlementDate] = useState(today())
 
-  useEffect(() => {
-    checkSession()
-  }, [])
+ 
 
-  function checkSession() {
-  setUser(null)
-}function checkSession() {
-  setUser(null)
+ async function checkSession() {
+  try {
+    const data = await api.get('me.php')
+
+    if (data.user) {
+      setUser(data.user)
+      setPage('dashboard')
+      await loadGroups()
+    }
+  } catch (error) {
+    setUser(null)
+  }
 }
-
   async function login(e) {
     e.preventDefault()
     setError('')
@@ -74,18 +79,29 @@ export default function App() {
     }
   }
 
-  async function logout() {
-    try {
-      await api.post('logout.php', {})
-      setUser(null)
-      setGroup(null)
-      setGroups([])
-      setPage('dashboard')
-      setMessage('Logged out successfully')
-    } catch (e) {
-      setError(e.message)
-    }
+  
+async function logout() {
+  setError('')
+  setMessage('')
+
+  try {
+    await api.post('logout.php', {})
+    
+    setMessage('Logged out successfully')
+  } catch (e) {
+    setError('Logout request failed: ' + e.message)
+  } finally {
+    setUser(null)
+    setGroup(null)
+    setGroups([])
+    setBalances([])
+    setPayments([])
+    setExpenses([])
+    setSettlements([])
+    setPage('dashboard')
   }
+}
+
 
   async function loadGroups() {
     try {

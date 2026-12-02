@@ -608,9 +608,19 @@ td strong {
     .sidebar-brand {
         padding-bottom: 12px;
     }
-    .menu-label,
-    .sidebar-bottom {
+    .menu-label {
         display: none;
+    }
+    .sidebar-bottom {
+        display: block;
+        margin-top: 15px;
+        padding-top: 12px;
+    }
+    .logout-button {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        cursor: pointer;
     }
     .sidebar {
         display: block;
