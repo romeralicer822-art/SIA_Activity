@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import { api } from './api.js'
 
@@ -42,21 +41,20 @@ export default function App() {
   const [settlementAmount, setSettlementAmount] = useState('')
   const [settlementDate, setSettlementDate] = useState(today())
 
- 
+  async function checkSession() {
+    try {
+      const data = await api.get('me.php')
 
- async function checkSession() {
-  try {
-    const data = await api.get('me.php')
-
-    if (data.user) {
-      setUser(data.user)
-      setPage('dashboard')
-      await loadGroups()
+      if (data.user) {
+        setUser(data.user)
+        setPage('dashboard')
+        await loadGroups()
+      }
+    } catch (error) {
+      setUser(null)
     }
-  } catch (error) {
-    setUser(null)
   }
-}
+
   async function login(e) {
     e.preventDefault()
     setError('')
@@ -79,29 +77,26 @@ export default function App() {
     }
   }
 
-  
-async function logout() {
-  setError('')
-  setMessage('')
+  async function logout() {
+    setError('')
+    setMessage('')
 
-  try {
-    await api.post('logout.php', {})
-    
-    setMessage('Logged out successfully')
-  } catch (e) {
-    setError('Logout request failed: ' + e.message)
-  } finally {
-    setUser(null)
-    setGroup(null)
-    setGroups([])
-    setBalances([])
-    setPayments([])
-    setExpenses([])
-    setSettlements([])
-    setPage('dashboard')
+    try {
+      await api.post('logout.php', {})
+      setMessage()
+    } catch (e) {
+      setError('Logout request failed: ' + e.message)
+    } finally {
+      setUser(null)
+      setGroup(null)
+      setGroups([])
+      setBalances([])
+      setPayments([])
+      setExpenses([])
+      setSettlements([])
+      setPage('dashboard')
+    }
   }
-}
-
 
   async function loadGroups() {
     try {
@@ -237,8 +232,7 @@ async function logout() {
     const remainder = cents - baseShare * balances.length
 
     const shares = balances.map((member, index) => ({
-      user_id: member.user_id,
-      share_amount: (
+      user_id: member.user_id,      share_amount: (
         (baseShare + (index === 0 ? remainder : 0)) / 100
       ).toFixed(2),
     }))
@@ -346,41 +340,41 @@ async function logout() {
           </button>
 
           <div className="login-note">
-  <p><strong>Sample Accounts for Testing</strong></p>
-  <p>Password for all accounts: <strong>password</strong></p>
+            <p><strong>Sample Accounts for Testing</strong></p>
+            <p>Password for all accounts: <strong>password</strong></p>
 
-  <div style={{
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '8px',
-    marginTop: '12px'
-  }}>
-    {[
-      { name: 'Romer Alicer (Owner)', email: 'romer@example.com' },
-      { name: 'Juan Dela Cruz (Member)', email: 'juan@example.com' },
-      { name: 'Maria Santos (Member)', email: 'maria@example.com' },
-    ].map(account => (
-      <button
-        key={account.email}
-        type="button"
-        onClick={() => {
-          setEmail(account.email)
-          setPassword('password')
-        }}
-        style={{
-          padding: '10px',
-          border: '1px solid #dce3ec',
-          borderRadius: '8px',
-          background: '#f5f9ff',
-          cursor: 'pointer',
-          textAlign: 'left'
-        }}
-      >
-        {account.name} — {account.email}
-      </button>
-    ))}
-  </div>
-</div>
+            <div style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '8px',
+              marginTop: '12px'
+            }}>
+              {[
+                { name: 'Romer Alicer (Owner)', email: 'romer@example.com' },
+                { name: 'Juan Dela Cruz (Member)', email: 'juan@example.com' },
+                { name: 'Maria Santos (Member)', email: 'maria@example.com' },
+              ].map(account => (
+                <button
+                  key={account.email}
+                  type="button"
+                  onClick={() => {
+                    setEmail(account.email)
+                    setPassword('password')
+                  }}
+                  style={{
+                    padding: '10px',
+                    border: '1px solid #dce3ec',
+                    borderRadius: '8px',
+                    background: '#f5f9ff',
+                    cursor: 'pointer',
+                    textAlign: 'left'
+                  }}
+                >
+                  {account.name} — {account.email}
+                </button>
+              ))}
+            </div>
+          </div>
         </form>
       </div>
     )
@@ -433,8 +427,14 @@ async function logout() {
               <small>{user.role}</small>
             </div>
           </div>
-          <button className="logout-button" onClick={logout}>
-            ↪ Log out
+
+          <button
+            className="logout-button"
+            type="button"
+            onClick={logout}
+          >
+            <span aria-hidden="true">↪</span>
+            Log out
           </button>
         </div>
       </aside>
@@ -450,9 +450,12 @@ async function logout() {
             </h2>
             <p>Manage and track your shared expenses.</p>
           </div>
+
           <div className="topbar-user">
             <span>Welcome, {user.full_name}</span>
-            <div className="avatar">{user.full_name.charAt(0)}</div>
+            <div className="avatar">
+              {user.full_name.charAt(0)}
+            </div>
           </div>
         </header>
 
@@ -469,9 +472,7 @@ async function logout() {
               {message}
               <button onClick={() => setMessage('')}>×</button>
             </div>
-          )}
-
-          {loading && <p className="muted">Loading data...</p>}
+          )}          {loading && <p className="muted">Loading data...</p>}
 
           {page === 'dashboard' && (
             <>
@@ -708,8 +709,7 @@ async function logout() {
                               <button className="danger-button"
                                 onClick={() => deleteExpense(item.id)}>
                                 Delete
-                              </button>}
-                          </td>
+                              </button>}                          </td>
                         </tr>
                       ))}
                       {expenses.length === 0 && (
